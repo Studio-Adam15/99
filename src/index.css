@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --grill-obsidian: #0b0a09;
+  --grill-charcoal: #151311;
+  --grill-ivory: #f5f2eb;
+  --grill-paper: #ede8dd;
+  --grill-ember: #ea580c;
+  --grill-ember-deep: #c2410c;
+  --grill-cheddar: #f59e0b;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  background-color: var(--grill-obsidian);
+  color: var(--grill-ivory);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-arabic {
+  font-family: "Cairo", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* CSS-variable driven radial spotlight without React state updates */
+.spotlight-card {
+  --mx: -260px;
+  --my: -260px;
+  --spot-opacity: 0;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    rgba(234, 88, 12, 0.24),
+    rgba(245, 158, 11, 0.08) 40%,
+    transparent 70%
+  );
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

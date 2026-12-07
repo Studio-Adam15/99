@@ -1,0 +1,6 @@
+{
+  "name": "99Grill Jordan — Handcrafted Gourmet Burgers & Wings",
+  "description": "Crafted by hand in Amman since 2012. Explore 99Grill's Smoked Beef, Black Brisket, Swiss Mushroom, and signature house sauces across five Amman branches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
