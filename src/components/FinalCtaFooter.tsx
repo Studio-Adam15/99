@@ -49,6 +49,7 @@ export function FinalCtaFooter({onOpenOrder}: {onOpenOrder: () => void}) {
 
   return (
     <footer
+      id="contact"
       ref={footerRef}
       className="relative bg-[#0B0A09] text-[#F5F2EB] border-t border-white/10 overflow-hidden"
     >
@@ -118,7 +119,7 @@ export function FinalCtaFooter({onOpenOrder}: {onOpenOrder: () => void}) {
 
       {/* 4-Column Utility & Amman Branches Directory */}
       <div className="border-t border-white/10 bg-[#070605]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] sm:pt-16 sm:pb-24">
           <ScrollReveal
             preset="rise"
             selector=".footer-col"

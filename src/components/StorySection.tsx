@@ -123,7 +123,7 @@ export function StorySection() {
           {/* Sticky Editorial Label Column */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
             <div className="text-xs font-mono-tabular text-[#C2410C] font-semibold">
-              01. Kinetic Heritage &amp; Craft
+              02. Kinetic Heritage &amp; Craft
             </div>
 
             <SplitTextReveal

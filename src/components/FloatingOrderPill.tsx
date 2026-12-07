@@ -47,8 +47,8 @@ export function FloatingOrderPill({
   return (
     <div
       ref={containerRef}
-      style={{bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))'}}
-      className="fixed left-1/2 -translate-x-1/2 z-[65] flex flex-col items-center pointer-events-none"
+      style={{bottom: 'calc(0.85rem + env(safe-area-inset-bottom, 0px))'}}
+      className="fixed left-1/2 -translate-x-1/2 z-[65] flex flex-col items-center pointer-events-none max-w-[calc(100vw-2rem)]"
     >
       <AnimatePresence>
         {open && (
@@ -62,7 +62,7 @@ export function FloatingOrderPill({
             className="pointer-events-auto mb-2.5 w-64 rounded-2xl bg-[#151311]/95 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-2 space-y-1 text-[#F5F2EB]"
           >
             <div className="px-3 py-1.5 flex items-center justify-between border-b border-white/10">
-              <span className="font-mono-tabular text-[11px] text-[#F59E0B] uppercase tracking-wider">
+              <span className="font-mono-tabular text-[11px] text-[#EA580C] uppercase tracking-wider">
                 Order Direct
               </span>
               <button
@@ -107,7 +107,7 @@ export function FloatingOrderPill({
               className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-white/10 text-xs sm:text-sm font-semibold transition-colors"
             >
               <span>Call {settings.phoneDisplay}</span>
-              <PhoneCall className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
+              <PhoneCall className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
             </a>
 
             <button
@@ -116,10 +116,10 @@ export function FloatingOrderPill({
                 setOpen(false);
                 onOpenBag();
               }}
-              className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#EA580C]/15 hover:bg-[#EA580C]/25 text-xs sm:text-sm font-semibold text-[#F5F2EB] transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#DC2626]/18 hover:bg-[#DC2626]/28 text-xs sm:text-sm font-semibold text-[#F5F2EB] transition-colors cursor-pointer"
             >
               <span>Order Bag Summary</span>
-              <span className="font-mono-tabular text-xs text-[#F59E0B]">{cartCount}</span>
+              <span className="font-mono-tabular text-xs text-[#EA580C]">{cartCount}</span>
             </button>
           </motion.div>
         )}
@@ -130,12 +130,12 @@ export function FloatingOrderPill({
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="Order Now from 99Grill"
-        className="pointer-events-auto inline-flex items-center gap-2.5 h-11 px-5 rounded-full bg-[#EA580C] hover:bg-[#C2410C] text-white font-display text-xs sm:text-sm font-bold tracking-wider uppercase shadow-[0_12px_32px_rgba(0,0,0,0.55)] border border-white/25 transition-all duration-150 active:scale-95 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="pointer-events-auto inline-flex items-center gap-2 h-11 min-h-[44px] px-4 sm:px-5 rounded-full bg-gradient-to-r from-[#DC2626] to-[#EA580C] hover:from-[#B91C1C] hover:to-[#C2410C] text-white font-display text-xs sm:text-sm font-bold tracking-wider uppercase shadow-[0_12px_28px_rgba(220,38,38,0.35),0_10px_24px_rgba(0,0,0,0.6)] border border-white/25 transition-all duration-150 active:scale-95 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>{settings.primaryOrderLabelEn || 'ORDER NOW'}</span>
         {cartCount > 0 && (
-          <span className="font-mono-tabular inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-black/30 text-[11px]">
+          <span className="font-mono-tabular inline-flex items-center justify-center min-w-[1.2rem] h-5 px-1.5 rounded-full bg-black/35 text-[11px]">
             {cartCount}
           </span>
         )}

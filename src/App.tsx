@@ -167,8 +167,8 @@ export default function App() {
           ) : (
             <main>
               <HeroSection onOrderNow={() => setDrawerOpen(true)} />
-              <StorySection />
               <SignatureStage />
+              <StorySection />
               <IngredientExperience onAddSignature={addById} />
               <MenuSection onAddToCart={addToCart} />
               <GallerySection />

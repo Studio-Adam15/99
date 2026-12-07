@@ -212,14 +212,14 @@ export function SignatureStage() {
     <section
       id="signature"
       ref={containerRef}
-      className="relative bg-[#0B0A09] text-[#F5F2EB] py-16 md:py-0 md:min-h-[100svh] flex items-center overflow-hidden border-t border-white/10"
+      className="relative bg-[#0B0A09] text-[#F5F2EB] py-16 md:py-0 md:min-h-[100svh] flex items-center overflow-hidden"
     >
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
         {/* Top Timeline Header + Scrub Indicator */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-7 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono-tabular text-[#F59E0B] uppercase">
-              02. Pinned Burger Story
+            <span className="text-xs font-mono-tabular text-[#EA580C] uppercase">
+              01. Pinned Burger Story
             </span>
             <span className="text-white/25" aria-hidden="true">
               /

@@ -3,7 +3,7 @@ import {AnimatePresence, motion} from 'motion/react';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {useGSAP} from '@gsap/react';
-import {Menu, ShoppingBag, X} from 'lucide-react';
+import {Instagram, Menu, ShoppingBag, X} from 'lucide-react';
 import {BRAND_INFO} from '../data/brandData';
 import {MagneticButton} from '../motion';
 import {navigateTo} from '../lib/router';
@@ -19,11 +19,11 @@ interface NavLinkItem {
 }
 
 const NAV_LINKS: NavLinkItem[] = [
-  {id: 'story', label: 'Story', href: '/#story'},
-  {id: 'signature', label: 'Signature', href: '/#signature'},
-  {id: 'full-menu', label: 'Full Menu', href: '/menu', route: '/menu'},
-  {id: 'gallery', label: 'Gallery', href: '/#gallery'},
+  {id: 'signature', label: 'Promotions', href: '/#signature'},
+  {id: 'full-menu', label: 'Menu', href: '/menu', route: '/menu'},
+  {id: 'story', label: 'About', href: '/#story'},
   {id: 'branches', label: 'Branches', href: '/#branches'},
+  {id: 'contact', label: 'Contact', href: '/#contact'},
 ];
 
 export function Navbar({
@@ -135,7 +135,7 @@ export function Navbar({
             : 'bg-gradient-to-b from-[#0B0A09]/85 to-transparent border-b border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-2 sm:gap-6 lg:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="/"
@@ -143,26 +143,26 @@ export function Navbar({
               e.preventDefault();
               handleBrandClick();
             }}
-            className="inline-flex items-center gap-2 font-display text-xl md:text-2xl font-extrabold tracking-tight text-[#F5F2EB] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
+            className="inline-flex items-center gap-2 font-display text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-[#F5F2EB] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
           >
             {logoUrl ? (
               <img
                 src={logoUrl}
                 alt="99GRILL Logo"
                 referrerPolicy="no-referrer"
-                className="h-8 w-auto object-contain"
+                className="h-7 sm:h-8 w-auto object-contain"
               />
             ) : (
               <>
-                99<span className="text-[#EA580C]">GRILL</span>
+                99<span className="text-[#DC2626]">GRILL</span>
               </>
             )}
           </a>
 
-          {/* Zone 2: 5 concise single-line text nav links */}
+          {/* Zone 2: Concise single-line editorial nav links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#F5F2EB]/75"
+            className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-[#F5F2EB]/75"
           >
             {NAV_LINKS.map((item) => {
               const isActive =
@@ -181,7 +181,7 @@ export function Navbar({
                 >
                   {item.label}
                   <span
-                    className={`absolute left-0 bottom-0 h-[2px] bg-[#EA580C] transition-all duration-300 ${
+                    className={`absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-[#DC2626] to-[#EA580C] transition-all duration-300 ${
                       isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
                     }`}
                   />
@@ -190,17 +190,27 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Zone 3: 1 Magnetic Action + Mobile Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Subtle Social Link + Order Bag Action + Mobile Trigger */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <a
+              href={BRAND_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="99GRILL Jordan on Instagram"
+              className="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/12 bg-white/[0.04] hover:border-[#EA580C]/60 hover:bg-white/[0.08] text-[#F5F2EB]/80 hover:text-white transition-colors"
+            >
+              <Instagram className="w-4 h-4" aria-hidden="true" />
+            </a>
+
             <MagneticButton
               type="button"
               onClick={onOpenCart}
               aria-label={`Open order bag (${cartCount} items)`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[40px] sm:min-h-[42px] rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white shadow-[0_8px_22px_rgba(220,38,38,0.28)]"
             >
-              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
               <span>Order Bag</span>
-              <span className="font-mono-tabular inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded bg-black/25 text-xs">
+              <span className="font-mono-tabular inline-flex items-center justify-center min-w-[1.2rem] h-5 px-1 rounded bg-black/25 text-[11px] sm:text-xs">
                 {cartCount}
               </span>
             </MagneticButton>
@@ -210,7 +220,7 @@ export function Navbar({
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 bg-white/5 text-[#F5F2EB] hover:bg-white/10 transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-white/15 bg-white/5 text-[#F5F2EB] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
